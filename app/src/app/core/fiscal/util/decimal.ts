@@ -33,7 +33,13 @@ export const CASAS_DECIMAIS_ALIQUOTA = 6;
  */
 export type ValorDecimal = Decimal | number | string;
 
-/** Converte entrada heterogênea em Decimal de forma segura. */
+/**
+ * Converte entrada heterogênea em Decimal de forma segura.
+ *
+ * Nunca lança: valores que não podem ser convertidos (objetos, `NaN`,
+ * `Infinity`) viram zero. Isso mantém o motor resiliente diante de dados
+ * corrompidos ou de payloads persistidos de versões anteriores do schema.
+ */
 export function paraDecimal(valor: ValorDecimal | null | undefined): Decimal {
   if (valor instanceof Decimal) {
     return valor;
@@ -41,8 +47,23 @@ export function paraDecimal(valor: ValorDecimal | null | undefined): Decimal {
   if (valor === null || valor === undefined) {
     return new Decimal(0);
   }
-  const decimal = new Decimal(valor);
-  return decimal.isFinite() ? decimal : new Decimal(0);
+  if (typeof valor === 'number') {
+    return Number.isFinite(valor) ? new Decimal(valor) : new Decimal(0);
+  }
+  if (typeof valor === 'string') {
+    const trimmed = valor.trim();
+    if (trimmed === '') {
+      return new Decimal(0);
+    }
+    try {
+      const decimal = new Decimal(trimmed);
+      return decimal.isFinite() ? decimal : new Decimal(0);
+    } catch {
+      return new Decimal(0);
+    }
+  }
+  // Objeto ou tipo inesperado — não é um número.
+  return new Decimal(0);
 }
 
 /** Arredonda um valor monetário para a casa decimal configurada. */

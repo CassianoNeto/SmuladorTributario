@@ -112,7 +112,34 @@ estado gravável e `computed` para todo o resto. Persistência em
 **Consequência.** Não há `BehaviorSubject` nem `subscribe` para estado de
 UI. A reatividade é automática e previsível.
 
-### AD-06 — Gráficos isolados em `shared/charts/`
+### AD-06 — Persistência tolerante a schema antigo
+
+**Contexto.** O estado do usuário é persistido em `localStorage`. Quando o
+schema de `SimuladorInputs` muda (como aconteceu com a introduction dos
+lançamentos de folha, que substituiu `despesas.folha` por
+`despesas.lancamentosFolha`), os usuários que não recarregaram a página
+continuam com o payload antigo em disco.
+
+**Decisão.** O store **normaliza** o payload ao restaurá-lo:
+- `migrarEntradas()` reconstrói as entradas a partir do preset, aplicando
+  apenas o que o payload antigo realmente tinha;
+- `migrarFolhaAntiga()` converte a folha agregada em lançamentos de
+  salário, preservando o total;
+- payload corrompido → cai no preset sem quebrar o app.
+
+Além disso, o motor é **defensivo**: `processarFolha()` aceita
+`null`/`undefined` e devolve folha zerada; `paraDecimal()` nunca lança,
+convertendo valores inválidos em zero.
+
+**Consequência.** Mudar o schema não quebra quem está usando o app.
+
+> ⚠️ **Armadilha conhecida.** O reviver de `Decimal` precisa ser passado
+> como **segundo argumento** de `JSON.parse`:
+> `JSON.parse(texto, reviverDecimal)`. Chamar `reviverDecimal('', obj)`
+> manualmente **não percorre** a árvore — os `Decimal` não são revividos e
+> o motor recebe objetos crus no lugar de números.
+
+### AD-07 — Gráficos isolados em `shared/charts/`
 
 **Contexto.** `chart.js` é uma dependência pesada e não deve vazar para
 componentes de feature.
@@ -122,7 +149,7 @@ importam `chart.js`. As features usam os wrappers.
 
 **Consequência.** Trocar a biblioteca de gráficos é uma mudança localizada.
 
-### AD-07 — Rotas lazy por feature
+### AD-08 — Rotas lazy por feature
 
 **Decisão.** Cada feature tem sua rota em `app.routes.ts` com
 `loadComponent`. O bundle inicial não carrega nenhuma tela.

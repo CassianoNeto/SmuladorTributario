@@ -56,6 +56,17 @@ embaralhe essa separação deve ser rejeitada em review.
    `core/fiscal/util/decimal.ts`, com `set` de precisão global e helper de
    arredondamento half-up.
 
+8. **Persistência é versionada e tolerante a schema antigo.** O estado do
+   usuário fica em `localStorage`. Sempre que o schema de `SimuladorInputs`
+   mudar:
+   - incremente a **chave de persistência** (`simulador-tributario:inputs:vN`);
+   - ou acrescente um **migrador** em `core/services/simulator-store.ts`
+     que normalize o payload antigo para o schema atual;
+   - **nunca** confie que o payload em disco é compatível. Um usuário que
+     não recarregou a página há semanas trará o schema anterior.
+   - O motor deve ser **defensivo**: funções públicas do motor aceitam
+     `null`/`undefined` e devolvem valores neutros em vez de lançar.
+
 ## Onde colocar o quê
 
 | Preciso... | Coloque em |

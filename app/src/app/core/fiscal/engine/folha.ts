@@ -147,8 +147,13 @@ export function calcularProgressivo(base: Decimal): Decimal {
  * - **Pró-labore:** entra como despesa, **sem** encargos.
  */
 export function processarFolha(
-  lancamentos: readonly LancamentoFolha[],
+  lancamentos: readonly LancamentoFolha[] | null | undefined,
 ): EncargosFolha {
+  // Guarda de robustez: entradas persistidas de versões anteriores do
+  // schema podem não ter lançamentos. Sem isto, o motor quebraria ao
+  // processar um payload antigo.
+  const lista = Array.isArray(lancamentos) ? lancamentos : [];
+
   let salariosBrutos = new Decimal(0);
   let proLabore = new Decimal(0);
   let decimoTerceiro = new Decimal(0);
@@ -162,7 +167,7 @@ export function processarFolha(
   let baseEncargos = new Decimal(0);
   let baseFgts = new Decimal(0);
 
-  for (const lancamento of lancamentos) {
+  for (const lancamento of lista) {
     const quantidade = Math.max(1, Math.trunc(lancamento.quantidade));
     const salario = paraDecimal(lancamento.salarioBruto);
     const brutoLinha = salario.mul(quantidade);

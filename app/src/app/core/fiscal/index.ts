@@ -54,6 +54,7 @@ export {
   arredondarMonetario,
   paraDecimal,
   percentualDe,
+  type ValorDecimal,
 } from './util/decimal';
 
 // --- Parâmetros ---

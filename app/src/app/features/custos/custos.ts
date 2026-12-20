@@ -32,7 +32,7 @@ export class Custos {
   protected readonly insumos = computed(() => this.store.inputs().insumos.itens);
   protected readonly despesas = computed(() => this.store.inputs().despesas.itens);
   protected readonly lancamentos = computed(
-    () => this.store.inputs().despesas.lancamentosFolha,
+    () => this.store.inputs().despesas.lancamentosFolha ?? [],
   );
 
   protected readonly setores = SETORES;

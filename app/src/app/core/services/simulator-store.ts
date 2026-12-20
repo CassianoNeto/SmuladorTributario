@@ -1,13 +1,18 @@
 import { Injectable, computed, effect, signal } from '@angular/core';
 import {
   Decimal,
+  paraDecimal,
   type Alerta,
+  type CargoFolha,
+  type LancamentoFolha,
   type MetodoCalculo,
   type PontoSerie,
   type RegimeTributario,
   type ResultadoRegime,
   type ResultadoSimulacao,
+  type SetorFolha,
   type SimuladorInputs,
+  type ValorDecimal,
 } from '../fiscal';
 import { gerarSerieHistorica, simularCompleto } from '../fiscal/motor';
 import { processarFolha } from '../fiscal/engine/folha';
@@ -142,11 +147,131 @@ export class SimulatorStore {
       if (!bruto) {
         return criarPresetPizzariaMedia();
       }
-      return reviverDecimal('', JSON.parse(bruto)) as SimuladorInputs;
+      return migrarEntradas(JSON.parse(bruto, reviverDecimal));
     } catch {
+      // Payload corrompido ou de versão incompatível — o simulador segue
+      // funcionando com o preset.
       return criarPresetPizzariaMedia();
     }
   }
+}
+
+/**
+ * Normaliza as entradas persistidas para o esquema atual.
+ *
+ * O `localStorage` pode conter payloads de versões anteriores do schema
+ * (ex.: `despesas.folha` no lugar de `despesas.lancamentosFolha`). Sem
+ * esta migração, um payload antigo quebraria o motor ao ser lido.
+ */
+function migrarEntradas(bruto: unknown): SimuladorInputs {
+  const preset = criarPresetPizzariaMedia();
+
+  if (!bruto || typeof bruto !== 'object') {
+    return preset;
+  }
+
+  const entradas = bruto as Partial<SimuladorInputs>;
+  const despesas = (entradas.despesas ?? {}) as Partial<
+    SimuladorInputs['despesas']
+  >;
+
+  // Folha de pagamento: o schema antigo usava `folha` (valores agregados).
+  // Migra para lançamentos; sem os lançamentos individuais, usa o preset.
+  const despesasAntigas = despesas as Partial<
+    SimuladorInputs['despesas']
+  > & { folha?: unknown };
+
+  const lancamentosFolha = Array.isArray(despesas.lancamentosFolha)
+    ? (despesas.lancamentosFolha as SimuladorInputs['despesas']['lancamentosFolha'])
+    : migrarFolhaAntiga(despesasAntigas.folha, preset.despesas.lancamentosFolha);
+
+  return {
+    empresa: { ...preset.empresa, ...entradas.empresa },
+    receitas: Array.isArray(entradas.receitas) ? entradas.receitas : preset.receitas,
+    deducoes: { ...preset.deducoes, ...entradas.deducoes },
+    gorjeta: { ...preset.gorjeta, ...entradas.gorjeta },
+    taxaEntrega: { ...preset.taxaEntrega, ...entradas.taxaEntrega },
+    insumos: {
+      itens: Array.isArray(entradas.insumos?.itens)
+        ? entradas.insumos.itens
+        : preset.insumos.itens,
+    },
+    despesas: {
+      itens: Array.isArray(despesas.itens) ? despesas.itens : preset.despesas.itens,
+      lancamentosFolha,
+      depreciacao: despesas.depreciacao ?? preset.despesas.depreciacao,
+      resultadoFinanceiro:
+        despesas.resultadoFinanceiro ?? preset.despesas.resultadoFinanceiro,
+    },
+    impostosDeclarados: {
+      ...preset.impostosDeclarados,
+      ...entradas.impostosDeclarados,
+    },
+  };
+}
+
+/**
+ * Converte a folha agregada do schema antigo em lançamentos de salário.
+ *
+ * A folha antiga não guardava quantas pessoas havia por cargo — só o
+ * total. O migrador gera uma linha única por componente, preservando o
+ * valor total, para que o custo da folha não mude na migração.
+ */
+function migrarFolhaAntiga(
+  folhaAntiga: unknown,
+  padrao: SimuladorInputs['despesas']['lancamentosFolha'],
+): SimuladorInputs['despesas']['lancamentosFolha'] {
+  if (!folhaAntiga || typeof folhaAntiga !== 'object') {
+    return padrao;
+  }
+
+  const folha = folhaAntiga as Record<string, unknown>;
+  const lancamentos: LancamentoFolha[] = [];
+
+  const adicionar = (
+    id: string,
+    setor: SetorFolha,
+    cargo: CargoFolha,
+    rotulo: string,
+    valor: unknown,
+    proLabore: boolean,
+  ): void => {
+    const decimal = paraDecimal(valor as ValorDecimal);
+    if (decimal.lte(0)) {
+      return;
+    }
+    lancamentos.push({
+      id,
+      setor,
+      cargo,
+      nome: rotulo,
+      salarioBruto: decimal,
+      quantidade: 1,
+      proLabore,
+      percentualValeTransporte: new Decimal(0),
+      valeAlimentacao: new Decimal(0),
+      percentualAdicional: new Decimal(0),
+    });
+  };
+
+  adicionar(
+    'migrado-salarios',
+    'cozinha',
+    'pizzaiolo',
+    'Salários (migrado)',
+    folha['salariosBrutos'],
+    false,
+  );
+  adicionar(
+    'migrado-prolabore',
+    'gerencia',
+    'gerente',
+    'Pró-labore (migrado)',
+    folha['proLabore'],
+    true,
+  );
+
+  return lancamentos.length > 0 ? lancamentos : padrao;
 }
 
 /** Serializa Decimal como string. */
