@@ -10,6 +10,7 @@ import {
   type SimuladorInputs,
 } from '../fiscal';
 import { gerarSerieHistorica, simularCompleto } from '../fiscal/motor';
+import { processarFolha } from '../fiscal/engine/folha';
 import { criarPresetPizzariaMedia } from '../fiscal/seed/preset-pizzaria';
 
 /** Chave de persistência no localStorage. */
@@ -66,6 +67,9 @@ export class SimulatorStore {
   readonly serieHistorica = computed<readonly PontoSerie[]>(() =>
     gerarSerieHistorica(this.inputs()),
   );
+
+  /** Folha de pagamento processada com encargos. */
+  readonly folha = computed(() => processarFolha(this.inputs().despesas.lancamentosFolha));
 
   /** Ano em simulação. */
   readonly anoSimulacao = computed(() => this.inputs().empresa.anoSimulacao);

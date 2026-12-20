@@ -1,11 +1,7 @@
 import type { RegimeTributario } from '../../core/fiscal';
 
 /**
- * Paleta da Di Blasi Pizzas Artesanais aplicada ao simulador.
- *
- * Base da marca: preto (#1a1a1a) + vermelho (#ff0000).
- * Fonte: identidade visual da Di Blasi (rebranding EGD Comunicação) e o
- * tema Bootswatch "Lux" em uso no site oficial.
+ * Paleta do simulador: preto estrutural + vermelho de acento + neutros.
  *
  * Este módulo é a **única** fonte de cor literal para gráficos. Os
  * componentes devem preferir os tokens CSS (`--color-*`); este arquivo

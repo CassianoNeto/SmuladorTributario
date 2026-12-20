@@ -10,12 +10,14 @@ export type {
   Alerta,
   AjustesGorjeta,
   AjustesTaxaEntrega,
+  CargoFolha,
   CategoriaSku,
   CanalVenda,
   DeducoesReceita,
   DreNode,
   DreNodeTipo,
   DespesasOperacionais,
+  EncargosFolha,
   GrupoDespesa,
   ImpostosDeclarados,
   Insumos,
@@ -23,6 +25,7 @@ export type {
   ItemInsumo,
   ItemReceita,
   Kpis,
+  LancamentoFolha,
   LinhaTributo,
   MemoriaCalculo,
   MetodoCalculo,
@@ -36,6 +39,7 @@ export type {
   RegimeTributario,
   ResultadoRegime,
   ResultadoSimulacao,
+  SetorFolha,
   SeveridadeAlerta,
   SimuladorInputs,
   TipoInsumo,
@@ -97,8 +101,20 @@ export {
 } from './params/regime-especifico-alimentacao';
 
 export * from './params/parametros-gerais';
+export * from './params/parametros-folha';
 
 // --- Motor ---
+export {
+  CARGOS,
+  ROTULO_CARGO,
+  ROTULO_SETOR,
+  SETORES,
+  agruparPorSetor,
+  calcularAliquotaInssPatronal,
+  calcularProgressivo,
+  processarFolha,
+} from './engine/folha';
+
 export {
   CANAIS,
   CATEGORIAS,

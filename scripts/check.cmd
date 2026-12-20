@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================================
-REM  Simulador Tributario Di Blasi - verificacao de qualidade
+REM  Simulador Tributario - verificacao de qualidade
 REM
 REM  Uso:  scripts\check.cmd
 REM  Executa: typecheck + testes + build

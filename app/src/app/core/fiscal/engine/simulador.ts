@@ -12,6 +12,7 @@ import { calcularBasesCalculo, type BasesCalculo } from './bases-calculo';
 import { apurarSimplesNacional, detalharComposicaoDas } from './simples-nacional';
 import { apurarLucroPresumido } from './lucro-presumido';
 import { apurarImpostosSobreLucroReal, apurarLucroReal } from './lucro-real';
+import { processarFolha } from './folha';
 import { construirDre } from './dre';
 
 /** Os três regimes comparados, em ordem de exibição. */
@@ -380,19 +381,16 @@ export function calcularDespesasOperacionais(inputs: SimuladorInputs): Decimal {
     (total, item) => total.plus(paraDecimal(item.valorMensal)),
     new Decimal(0),
   );
-  const folha = inputs.despesas.folha;
-  const totalFolha =
-    paraDecimal(folha.salariosBrutos)
-      .plus(paraDecimal(folha.proLabore))
-      .plus(paraDecimal(folha.decimoTerceiroFerias))
-      .plus(paraDecimal(folha.fgts))
-      .plus(paraDecimal(folha.inssPatronal))
-      .plus(paraDecimal(folha.ratFap))
-      .plus(paraDecimal(folha.terceirosSistemaS))
-      .plus(paraDecimal(folha.valeTransporte))
-      .plus(paraDecimal(folha.valeAlimentacao));
 
-  return arredondarMonetario(itens.plus(totalFolha));
+  const encargos = processarFolha(inputs.despesas.lancamentosFolha);
+
+  return arredondarMonetario(
+    itens
+      .plus(encargos.totalBruto)
+      .plus(encargos.totalEncargos)
+      .plus(encargos.valeTransporte)
+      .plus(encargos.valeAlimentacao),
+  );
 }
 
 /**

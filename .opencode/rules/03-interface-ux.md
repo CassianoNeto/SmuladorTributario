@@ -95,9 +95,9 @@
 
 ## Design tokens
 
-Definidos em `app/src/styles/_tokens.scss`. A paleta segue a identidade
-visual da **Di Blasi Pizzas Artesanais** (preto `#1a1a1a` + vermelho
-`#ff0000`). Detalhes em [`docs/paleta-marca.md`](../../../docs/paleta-marca.md).
+Definidos em `app/src/styles/_tokens.scss`. A paleta usa preto estrutural
+(`#1a1a1a`) com vermelho de acento (`#ff0000`). Detalhes em
+[`docs/paleta-marca.md`](../../../docs/paleta-marca.md).
 
 ```scss
 :root {

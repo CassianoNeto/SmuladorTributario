@@ -13,6 +13,7 @@ import {
 } from '../params/faixas-simples';
 import type { LinhaTributo, MemoriaCalculo, SimuladorInputs } from '../domain/tipos';
 import type { BasesCalculo } from './bases-calculo';
+import { processarFolha } from './folha';
 
 /** Resultado da apuração do Simples Nacional. */
 export type ApuracaoSimples = {
@@ -158,16 +159,8 @@ function aplicarFatorRNaReceita(receitaMensal: Decimal, fatorR: Decimal): Decima
 
 /** Soma da despesa com pessoal mensal (folha + pró-labore). */
 export function calcularDespesaPessoalMensal(inputs: SimuladorInputs): Decimal {
-  const folha = inputs.despesas.folha;
-  return paraDecimal(folha.salariosBrutos)
-    .plus(paraDecimal(folha.proLabore))
-    .plus(paraDecimal(folha.decimoTerceiroFerias))
-    .plus(paraDecimal(folha.fgts))
-    .plus(paraDecimal(folha.inssPatronal))
-    .plus(paraDecimal(folha.ratFap))
-    .plus(paraDecimal(folha.terceirosSistemaS))
-    .plus(paraDecimal(folha.valeTransporte))
-    .plus(paraDecimal(folha.valeAlimentacao));
+  const encargos = processarFolha(inputs.despesas.lancamentosFolha);
+  return encargos.totalBruto;
 }
 
 /**

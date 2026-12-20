@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================================
-REM  Simulador Tributario Di Blasi - sobe o app localmente
+REM  Simulador Tributario - sobe o app localmente
 REM
 REM  Uso:  scripts\start.cmd [porta]
 REM  Ex.:  scripts\start.cmd          (porta 4200, padrao)
@@ -43,7 +43,7 @@ if not exist "%RAIZ%\app\node_modules" (
 
 echo.
 echo ============================================================================
-echo  Simulador Tributario Di Blasi
+echo  Simulador Tributario
 echo ============================================================================
 echo.
 echo  Iniciando servidor de desenvolvimento na porta %PORTA%...

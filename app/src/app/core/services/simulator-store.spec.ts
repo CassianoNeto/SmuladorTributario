@@ -13,7 +13,7 @@ describe('SimulatorStore', () => {
   });
 
   it('inicia com o preset de pizzaria', () => {
-    expect(store.inputs().empresa.nome).toBe('Di Blasi Pizzas Artesanais — Unidade Batel');
+    expect(store.inputs().empresa.nome).toBe('Pizzaria Bella Napoli ME');
     expect(store.inputs().empresa.rbt12.toFixed(2)).toBe('1800000.00');
   });
 
@@ -58,7 +58,7 @@ describe('SimulatorStore', () => {
     store.atualizarEmpresa({ nome: 'Outra Empresa' });
     expect(store.inputs().empresa.nome).toBe('Outra Empresa');
     store.restaurarPreset();
-    expect(store.inputs().empresa.nome).toBe('Di Blasi Pizzas Artesanais — Unidade Batel');
+    expect(store.inputs().empresa.nome).toBe('Pizzaria Bella Napoli ME');
   });
 
   it('gera a série histórica de 8 anos × 3 regimes', () => {

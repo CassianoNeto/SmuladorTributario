@@ -1,20 +1,11 @@
-# Paleta de Marca — Di Blasi Pizzas Artesanais
+# Paleta de Cores
 
-A interface do Simulador Tributário usa a identidade visual da **Di Blasi
-Pizzas Artesanais**.
-
-## Origem
-
-Extraída do site oficial [diblasipizzas.com.br](https://diblasipizzas.com.br/)
-e do case do rebranding pela [EGD Comunicação](https://egdcom.com.br/case/di-blasi).
-
-A marca opera sobre o tema **Bootswatch "Lux"**, com **preto** como cor
-primária estrutural e **vermelho** como cor de acento e chamada (botões,
-navegação, CTA pulsante).
+A interface do Simulador Tributário usa **preto estrutural** com
+**vermelho de acento** e neutros frios.
 
 ## Paleta
 
-### Marca
+### Acento
 
 | Token | Valor | Uso |
 |---|---|---|
@@ -22,6 +13,10 @@ navegação, CTA pulsante).
 | `--color-marca-hover` | `#d90000` | Estado hover |
 | `--color-marca-soft` | `rgba(255,0,0,.10)` | Fundo do item ativo |
 | `--color-marca-borda` | `rgba(255,0,0,.35)` | Borda de badges |
+| `--color-marca-texto` | `#c10000` | Vermelho escurecido para **texto** (AA) |
+
+> O nome do token é propositalmente genérico (`marca`) para que o acento
+> possa ser reaproveitado ou trocado sem refatorar os componentes.
 
 ### Superfícies e texto
 
@@ -30,15 +25,28 @@ navegação, CTA pulsante).
 | `--color-bg` | `#f5f5f5` | `#0d0d0d` | Fundo da página |
 | `--color-surface` | `#ffffff` | `#1a1a1a` | Cards, tabelas |
 | `--color-surface-alt` | `#f0f1f2` | `#232323` | Cabeçalhos de tabela, campos |
+| `--color-surface-hover` | `#e6e6e6` | `#2d2d2d` | Hover |
 | `--color-border` | `#e0e1e2` | `#343434` | Bordas |
+| `--color-border-strong` | `#919aa1` | `#55595c` | Bordas de destaque |
 | `--color-text` | `#1a1a1a` | `#e8e6e3` | Texto principal |
 | `--color-text-muted` | `#55595c` | `#a9a9a9` | Texto secundário |
-| `--color-text-subtle` | `#a9a9a9` | `#767676` | Legendas |
+| `--color-text-subtle` | `#767676` | `#9a9a9a` | Legendas |
+| `--color-text-inverse` | `#ffffff` | `#1a1a1a` | Texto sobre fundo escuro |
+| `--color-text-positive` | `#1a7f4b` | `#34d399` | Valores favoráveis |
+| `--color-text-negative` | `#d90000` | `#ff5c5c` | Valores desfavoráveis |
+
+### Primária
+
+| Token | Claro | Escuro |
+|---|---|---|
+| `--color-primary` | `#1a1a1a` | `#f5f5f5` |
+| `--color-primary-hover` | `#000000` | `#ffffff` |
+| `--color-primary-soft` | `#f0f1f2` | `#2d2d2d` |
 
 ### Regimes tributários
 
-Os regimes usam **tons da própria paleta da marca**, para que os gráficos
-sejam reconhecíveis como parte do sistema visual:
+Os regimes usam **tons da própria paleta**, para que os gráficos sejam
+reconhecíveis como parte do sistema visual:
 
 | Regime | Claro | Escuro |
 |---|---|---|
@@ -46,8 +54,8 @@ sejam reconhecíveis como parte do sistema visual:
 | Lucro Presumido | `#ff0000` (vermelho) | `#ff3b3b` |
 | Lucro Real | `#55595c` (grafite) | `#a9a9a9` |
 
-> O preto e o vermelho carregam o peso da marca; o grafite dá o terceiro
-> tom sem introduzir uma cor estranha ao sistema.
+> O preto e o vermelho carregam o peso visual; o grafite dá o terceiro tom
+> sem introduzir uma cor estranha ao sistema.
 
 ### Severidade
 
@@ -66,9 +74,8 @@ sejam reconhecíveis como parte do sistema visual:
 | `--font-display` | Rajdhani | Títulos (h1–h4) |
 | `--font-mono` | Consolas | Valores monetários e tabelas numéricas |
 
-> As fontes proprietárias (Myriad Pro, Rajdhani, Handelson Six) são
-> servidas pelo site da marca. Aqui usamos fallbacks do sistema
-> (`Segoe UI`, `system-ui`) — a pilha completa pode ser adicionada via
+> As fontes proprietárias são servidas por CDN com fallback do sistema
+> (`Segoe UI`, `system-ui`). A pilha completa pode ser adicionada via
 > `@font-face` com os arquivos licenciados.
 
 ### Raios
@@ -109,25 +116,20 @@ manter contraste adequado sobre superfícies escuras.
 | `--color-marca-texto` `#c10000` sobre `--color-marca-soft` | 5,9:1 | ✅ AA |
 | branco sobre `--color-marca` `#ff0000` | 4,0:1 | ✅ UI (3:1) e texto grande |
 
-> **Nota sobre o vermelho da marca.** O vermelho puro `#ff0000` fica
-> levemente abaixo de 4,5:1 sobre branco. Por isso existem dois tokens:
+> **Por que dois vermelhos.** O vermelho puro `#ff0000` fica levemente
+> abaixo de 4,5:1 sobre branco. Por isso existem dois tokens:
 >
 > - `--color-marca` (`#ff0000`) — **fundo**, bordas e elementos gráficos.
 >   Texto branco sobre ele atinge 4,0:1, o que atende UI (3:1) e texto
 >   grande.
 > - `--color-marca-texto` (`#c10000`) — **texto** em tamanho pequeno.
->   Garante 6,6:1 sobre branco e 5,9:1 sobre o fundo suave da marca.
->
-> O `--color-text-subtle` foi escurecido de `#a9a9a9` para `#767676`
-> (4,5:1) para que continue atendendo AA onde é usado como texto
-> informacional.
+>   Garante 6,6:1 sobre branco e 5,9:1 sobre o fundo suave do acento.
 
 ## Checklist de conformidade
 
 - [x] Texto principal — AAA
 - [x] Texto secundário — AAA
 - [x] Texto informativo (`--color-text-subtle`) — AA
-- [x] Texto em cor de marca (`--color-marca-texto`) — AA
+- [x] Texto em cor de acento (`--color-marca-texto`) — AA
 - [x] Foco visível com contraste ≥ 3:1
 - [x] Modo escuro com variante própria para cada token
-

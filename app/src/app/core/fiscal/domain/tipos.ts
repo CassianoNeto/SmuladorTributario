@@ -170,7 +170,57 @@ export type ItemDespesa = {
   readonly percentualProdutivo?: Decimal;
 };
 
-/** Folha de pagamento agregada. */
+/** Setores da folha de pagamento. */
+export type SetorFolha =
+  | 'cozinha'
+  | 'salão'
+  | 'delivery'
+  | 'administrativo'
+  | 'gerencia';
+
+/** Cargo / função na folha. */
+export type CargoFolha =
+  | 'pizzaiolo'
+  | 'auxiliar-cozinha'
+  | 'garcomom'
+  | 'caixa'
+  | 'motoboy'
+  | 'gerente'
+  | 'administrativo';
+
+/** Base de cálculo do INSS progressivo sobre o salário. */
+export type TabelaInss = 'progressiva' | 'por-cargo';
+
+/**
+ * Uma linha de lançamento de salário na folha.
+ *
+ * O simulador calcula os encargos a partir de cada lançamento, aplicando
+ * alíquotas parametrizadas — o contador informa a folha real, e o motor
+ * deduz INSS patronal, FGTS, RAT/FAP,:System S, 13º e férias.
+ */
+export type LancamentoFolha = {
+  readonly id: string;
+  /** Setor a que o lançamento pertence. */
+  readonly setor: SetorFolha;
+  /** Função exercida. */
+  readonly cargo: CargoFolha;
+  /** Nome do colaborador (opcional, para identificação). */
+  readonly nome?: string;
+  /** Salário bruto mensal. */
+  readonly salarioBruto: Decimal;
+  /** Número de pessoas nessa linha (mesmo cargo e salário). */
+  readonly quantidade: number;
+  /** Recebe pró-labore em vez de salário (socio/diretor). */
+  readonly proLabore: boolean;
+  /** Desconto de vale-transporte por mês (percentual do salário). */
+  readonly percentualValeTransporte: Decimal;
+  /** Valor fixo de vale-alimentação/refeição por mês. */
+  readonly valeAlimentacao: Decimal;
+  /** Percentual de adicional de insalubridade. */
+  readonly percentualAdicional: Decimal;
+};
+
+/** Folha de pagamento agregada — resultado do processamento dos lançamentos. */
 export type ParametrosFolha = {
   readonly salariosBrutos: Decimal;
   readonly proLabore: Decimal;
@@ -183,6 +233,23 @@ export type ParametrosFolha = {
   readonly valeAlimentacao: Decimal;
 };
 
+/** Encargos calculados sobre a folha. */
+export type EncargosFolha = {
+  readonly totalBruto: Decimal;
+  readonly decimoTerceiro: Decimal;
+  readonly ferias: Decimal;
+  readonly fgts: Decimal;
+  readonly inssPatronal: Decimal;
+  readonly ratFap: Decimal;
+  readonly sistemaS: Decimal;
+  readonly valeTransporte: Decimal;
+  readonly valeAlimentacao: Decimal;
+  readonly totalEncargos: Decimal;
+  readonly custoTotalFolha: Decimal;
+  readonly aliquotaEfetivaInssPatronal: Decimal;
+  readonly aliquotaEfetivaFgts: Decimal;
+};
+
 /** Todos os insumos do CMV. */
 export type Insumos = {
   readonly itens: readonly ItemInsumo[];
@@ -191,7 +258,8 @@ export type Insumos = {
 /** Todas as despesas operacionais. */
 export type DespesasOperacionais = {
   readonly itens: readonly ItemDespesa[];
-  readonly folha: ParametrosFolha;
+  /** Lançamentos de salário da folha — processados pelo motor. */
+  readonly lancamentosFolha: readonly LancamentoFolha[];
   /** Depreciação mensal (forno, masseira, geladeiras). */
   readonly depreciacao: Decimal;
   /** Resultado financeiro (juros pagos menos juros recebidos). */

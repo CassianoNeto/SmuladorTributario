@@ -3,6 +3,7 @@ import type {
   ItemDespesa,
   ItemInsumo,
   ItemReceita,
+  LancamentoFolha,
   SimuladorInputs,
 } from '../domain/tipos';
 
@@ -90,9 +91,9 @@ export function criarPresetPizzariaMedia(): SimuladorInputs {
 
   return {
     empresa: {
-      nome: 'Di Blasi Pizzas Artesanais — Unidade Batel',
-      uf: 'PR',
-      municipio: 'Curitiba',
+      nome: 'Pizzaria Bella Napoli ME',
+      uf: 'SP',
+      municipio: 'São Paulo',
       rbt12: receitaMensal.mul(12),
       anoSimulacao: 2026,
       aliquotaCbsCheiaRef: new Decimal('0.088'),
@@ -119,17 +120,7 @@ export function criarPresetPizzariaMedia(): SimuladorInputs {
     insumos: { itens: insumos },
     despesas: {
       itens: despesas,
-      folha: {
-        salariosBrutos: new Decimal(30000),
-        proLabore: new Decimal(4000),
-        decimoTerceiroFerias: new Decimal(5200),
-        fgts: new Decimal(3200),
-        inssPatronal: new Decimal(8400),
-        ratFap: new Decimal(900),
-        terceirosSistemaS: new Decimal(1100),
-        valeTransporte: new Decimal(600),
-        valeAlimentacao: new Decimal(1200),
-      },
+      lancamentosFolha: lancamentosFolha(),
       depreciacao: new Decimal(2500),
       resultadoFinanceiro: new Decimal(1500),
     },
@@ -139,6 +130,131 @@ export function criarPresetPizzariaMedia(): SimuladorInputs {
       icmsStPagoPorFora: new Decimal(1650),
       regimeConsiderado: 'simples-nacional',
     },
+  };
+}
+
+/**
+ * Folha de pagamento da pizzaria de médio porte.
+ *
+ * 16 pessoas: 6 na cozinha, 4 no salão, 4 motoboys, 1 gerente e 1
+ * administrativo. Pró-labore do sócio-proprietário.
+ */
+function lancamentosFolha(): LancamentoFolha[] {
+  return [
+    lancamento(
+      'cozinha',
+      'pizzaiolo',
+      'Pizzaiolo',
+      '2200',
+      4,
+      false,
+      '0.06',
+      '800',
+      '0.2',
+    ),
+    lancamento(
+      'cozinha',
+      'auxiliar-cozinha',
+      'Auxiliar de cozinha',
+      '1800',
+      2,
+      false,
+      '0.06',
+      '800',
+      '0',
+    ),
+    lancamento(
+      'salão',
+      'garcomom',
+      'Garçom',
+      '2000',
+      3,
+      false,
+      '0.06',
+      '800',
+      '0',
+    ),
+    lancamento(
+      'salão',
+      'caixa',
+      'Caixa',
+      '1900',
+      1,
+      false,
+      '0.06',
+      '800',
+      '0',
+    ),
+    lancamento(
+      'delivery',
+      'motoboy',
+      'Motoboy',
+      '1800',
+      4,
+      false,
+      '0.06',
+      '600',
+      '0',
+    ),
+    lancamento(
+      'gerencia',
+      'gerente',
+      'Gerente',
+      '4000',
+      1,
+      false,
+      '0',
+      '800',
+      '0',
+    ),
+    lancamento(
+      'administrativo',
+      'administrativo',
+      'Administrativo',
+      '2400',
+      1,
+      false,
+      '0',
+      '800',
+      '0',
+    ),
+    lancamento(
+      'gerencia',
+      'gerente',
+      'Pró-labore do sócio',
+      '4000',
+      1,
+      true,
+      '0',
+      '0',
+      '0',
+    ),
+  ];
+}
+
+/** Cria um lançamento de folha. */
+function lancamento(
+  setor: LancamentoFolha['setor'],
+  cargo: LancamentoFolha['cargo'],
+  nome: string,
+  salario: string,
+  quantidade: number,
+  proLabore: boolean,
+  percentualValeTransporte: string,
+  valeAlimentacao: string,
+  percentualAdicional: string,
+): LancamentoFolha {
+  return {
+    id: `${setor}-${cargo}-${nome}`,
+    setor,
+    cargo,
+    nome,
+    salarioBruto: new Decimal(salario),
+    quantidade,
+    proLabore,
+    percentualValeTransporte: new Decimal(percentualValeTransporte),
+    valeAlimentacao: new Decimal(valeAlimentacao),
+    percentualAdicional: new Decimal(percentualAdicional),
   };
 }
 

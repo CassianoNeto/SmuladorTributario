@@ -101,7 +101,14 @@ financeiro quantificado**:
 Toda linha de tributo tem **memória de cálculo** com a fórmula exata
 (`Base × Alíquota − Créditos`), o fundamento legal e as premissas usadas.
 
-### 5. Exporta
+### 5. Lança a folha de pagamento
+
+Lance **salários por cargo e quantidade** — pizzaiolo, garçom, motoboy,
+gerente — e o motor calcula os encargos: 13º, férias, FGTS, INSS patronal
+(tabela progressiva do art. 22, §3º da Lei 8.212/1991), RAT/FAP, Sistema S,
+vale-transporte e vale-refeição. Pró-labore entra sem encargos.
+
+### 6. Exporta
 
 - **CSV / Excel** — DRE completa, memória de cálculo e alertas.
 - **PDF** — relatório imprimível com KPIs, DRE do regime ótimo e alertas.
@@ -146,7 +153,7 @@ Detalhe em [`docs/arquitetura.md`](docs/arquitetura.md).
 | [`docs/motor-fiscal.md`](docs/motor-fiscal.md) | Fórmulas, memória de cálculo, premissas |
 | [`docs/referencia-reforma.md`](docs/referencia-reforma.md) | Cronograma e fundamentos legais |
 | [`docs/parametrizacao.md`](docs/parametrizacao.md) | Como adicionar/alterar parâmetros |
-| [`docs/paleta-marca.md`](docs/paleta-marca.md) | Paleta Di Blasi e conformidade de contraste |
+| [`docs/paleta-marca.md`](docs/paleta-marca.md) | Paleta de cores e conformidade de contraste |
 | [`docs/checklist.md`](docs/checklist.md) | Definition of Done |
 | [`docs/especificacao-tecnica.md`](docs/especificacao-tecnica.md) | Especificação original |
 
@@ -154,9 +161,9 @@ Detalhe em [`docs/arquitetura.md`](docs/arquitetura.md).
 
 ## Identidade visual
 
-A interface usa a paleta da **Di Blasi Pizzas Artesanais** — preto
-estrutural (`#1a1a1a`) com vermelho de acento (`#ff0000`), com modo
-escuro completo e conformidade WCAG 2.1 AA verificada.
+A interface usa preto estrutural (`#1a1a1a`) com vermelho de acento
+(`#ff0000`), com modo escuro completo e conformidade WCAG 2.1 AA
+verificada.
 
 Regime → cor:
 
@@ -174,7 +181,7 @@ O simulador já abre com uma **pizzaria de médio porte**:
 
 - Faturamento de **R$ 150.000/mês** (RBT12 de R$ 1.800.000)
 - Salão 35% · Balcão 9,2% · Delivery próprio 27,8% · Marketplaces 28%
-- CMV de ~34% da receita · Folha de ~28%
+- CMV de ~34% da receita · Folha de 17 pessoas com encargos calculados
 - Gorjeta de 10% (repassada, em destaque) · Taxa de entrega de 4%
 
 ---

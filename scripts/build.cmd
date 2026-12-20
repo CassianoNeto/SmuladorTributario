@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================================
-REM  Simulador Tributario Di Blasi - build de producao
+REM  Simulador Tributario - build de producao
 REM
 REM  Uso:  scripts\build.cmd
 REM  Gera os arquivos estaticos em app\dist\simulador-tributario\

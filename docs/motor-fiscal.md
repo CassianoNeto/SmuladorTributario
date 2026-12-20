@@ -346,6 +346,82 @@ Toda linha de tributo carrega:
 }
 ```
 
+## Etapa 8 — Folha de pagamento
+
+`engine/folha.ts` → `processarFolha(lancamentos)`
+
+O contador lança **salários por cargo e quantidade**; o motor calcula os
+encargos.
+
+### Entrada
+
+```ts
+type LancamentoFolha = {
+  setor: 'cozinha' | 'salão' | 'delivery' | 'administrativo' | 'gerencia';
+  cargo: 'pizzaiolo' | 'auxiliar-cozinha' | 'garcomom' | 'caixa'
+       | 'motoboy' | 'gerente' | 'administrativo';
+  salarioBruto: Decimal;
+  quantidade: number;
+  proLabore: boolean;
+  percentualValeTransporte: Decimal;  // 0,06 = 6%
+  valeAlimentacao: Decimal;
+  percentualAdicional: Decimal;
+};
+```
+
+### Cálculo
+
+```
+decimoTerceiro = salarioBruto ÷ 12
+ferias         = salarioBruto ÷ 3 + decimoTerceiro ÷ 3
+baseEncargos   = salarioBruto + decimoTerceiro + ferias
+
+fgts      = baseEncargos × 8%
+ratFap    = baseEncargos × 3%   (parametrizado)
+sistemaS  = baseEncargos × 3%   (parametrizado)
+
+inssPatronal = tabela progressiva sobre (salário − salário mínimo)
+valeTransporte = min(salário × %VT, 6 salários mínimos) por pessoa
+```
+
+### INSS patronal (art. 22, §3º, Lei 8.212/1991)
+
+```
+sobrePiso  = max(0, min(salário, salárioMínimo) − salárioMínimo) × 20%
+sobreAcima = tabelaProgressiva(salário − salárioMínimo)
+
+inssPatronal = sobrePiso + sobreAcima
+```
+
+> A tabela progressiva do **empregado** aplica-se à parcela **acima** do
+> salário mínimo; o 20% incide sobre a parcela que **excede** o salário
+> mínimo. Exemplo (R$ 2.000,00): patronal = 7,5% × 380,00 = **R$ 28,50**
+> (1,425% do salário).
+
+### Tabela progressiva do INSS
+
+| Faixa (até) | Alíquota |
+|---|---|
+| R$ 1.620,00 | 7,5% |
+| R$ 2.593,92 | 9% |
+| R$ 5.193,88 | 12% |
+| R$ 7.787,82 | 14% |
+| acima | 15% |
+
+> Fonte: `params/parametros-folha.ts` — editável na interface.
+
+### Pró-labore
+
+Entra como despesa **sem encargos** (não gera FGTS, INSS, 13º nem férias),
+mas gera vale-alimentação.
+
+### Fator R
+
+A despesa com pessoal usada no cálculo do Fator R é o **salário bruto**
+(bruto + pró-labore), sem encargos — `calcularDespesaPessoalMensal()`.
+
+---
+
 ## Etapa 7 — KPIs
 
 | KPI | Fórmula |
