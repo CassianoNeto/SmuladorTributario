@@ -11,6 +11,31 @@
 
 ## Início rápido
 
+### Windows (cmd)
+
+```cmd
+scripts\start.cmd
+```
+
+Sobe o app em **http://localhost:4200**. Na primeira execução ele instala as
+dependências automaticamente.
+
+Para usar outra porta:
+
+```cmd
+scripts\start.cmd 4300
+```
+
+Outros scripts:
+
+| Script | O que faz |
+|--------|-----------|
+| `scripts\start.cmd [porta]` | Sobe o servidor de desenvolvimento |
+| `scripts\build.cmd` | Build de produção em `app\dist\` |
+| `scripts\check.cmd` | Types + testes + build |
+
+### Manual (qualquer SO)
+
 ```bash
 cd app
 npm install
