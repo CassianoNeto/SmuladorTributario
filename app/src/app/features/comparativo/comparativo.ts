@@ -2,17 +2,17 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { SimulatorStore } from '../../core/services/simulator-store';
 import { ROTULO_REGIME, type RegimeTributario, type ResultadoRegime } from '../../core/fiscal';
 import { BarChart } from '../../shared/charts/bar-chart';
+import {
+  CORES_CASCATA,
+  CORES_REGIME,
+  COR_COM_REFORMA,
+  COR_SEM_REFORMA,
+  formatarMoedaCompacta,
+} from '../../shared/charts/paleta';
 import { Card } from '../../shared/ui/card';
 import { CurrencyBrPipe } from '../../shared/pipes/currency-br';
 import { PercentBrPipe } from '../../shared/pipes/percent-br';
 import { Badge } from '../../shared/ui/badge';
-
-/** Cores por regime — consistentes em todo o app. */
-const CORES_REGIME: Readonly<Record<RegimeTributario, string>> = {
-  'simples-nacional': '#2563eb',
-  'lucro-presumido': '#d97706',
-  'lucro-real': '#059669',
-};
 
 /**
  * Página comparativa: imposed total sem reforma vs. com reforma, por
@@ -44,7 +44,7 @@ export class Comparativo {
     return [
       {
         rotulo: 'Sem Reforma (2026)',
-        cor: '#94a3b8',
+        cor: COR_SEM_REFORMA,
         valores: this.regimes.map(
           (regime) =>
             semReforma.find((r) => r.regime === regime)?.cargaTributariaTotal.toNumber() ?? 0,
@@ -52,7 +52,7 @@ export class Comparativo {
       },
       {
         rotulo: `Com Reforma (${this.ano()})`,
-        cor: '#1d4ed8',
+        cor: COR_COM_REFORMA,
         valores: this.regimes.map(
           (regime) =>
             comReforma.find((r) => r.regime === regime)?.cargaTributariaTotal.toNumber() ?? 0,
@@ -107,51 +107,50 @@ export class Comparativo {
         rotulo: 'Receita bruta',
         valor: receitaBruta.toNumber(),
         tipo: 'total' as const,
-        cor: '#1d4ed8',
+        cor: CORES_CASCATA.total,
       },
       {
         rotulo: 'Tributos sobre a receita',
         valor: (tributos?.valor.toNumber() ?? 0) * -1,
         tipo: 'negativo' as const,
-        cor: '#dc2626',
+        cor: CORES_CASCATA.negativo,
       },
       {
         rotulo: 'CMV',
         valor: (cmv?.valor.toNumber() ?? 0) * -1,
         tipo: 'negativo' as const,
-        cor: '#ea580c',
+        cor: CORES_CASCATA.negativo,
       },
       {
         rotulo: 'Despesas operacionais',
         valor: (despesas?.valor.toNumber() ?? 0) * -1,
         tipo: 'negativo' as const,
-        cor: '#ca8a04',
+        cor: CORES_CASCATA.negativo,
       },
       {
         rotulo: 'EBITDA',
         valor: resultado.ebitda.toNumber(),
         tipo: 'subtotal' as const,
-        cor: '#0891b2',
+        cor: CORES_CASCATA.subtotal,
       },
       {
         rotulo: 'Tributos sobre o lucro',
         valor: (tributosLucro?.valor.toNumber() ?? 0) * -1,
         tipo: 'negativo' as const,
-        cor: '#dc2626',
+        cor: CORES_CASCATA.negativo,
       },
       {
         rotulo: 'Lucro líquido',
         valor: resultado.lucroLiquido.toNumber(),
         tipo: 'total' as const,
-        cor: '#059669',
+        cor: CORES_CASCATA.total,
       },
     ];
   });
 
   protected readonly corRegime = (regime: RegimeTributario): string => CORES_REGIME[regime];
 
-  protected readonly formatoMoeda = (valor: number): string =>
-    `R$ ${valor.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`;
+  protected readonly formatoMoeda = formatarMoedaCompacta;
 
   /**
    * Largura percentual da barra na cascata, normalizada pelo maior valor

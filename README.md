@@ -121,8 +121,25 @@ Detalhe em [`docs/arquitetura.md`](docs/arquitetura.md).
 | [`docs/motor-fiscal.md`](docs/motor-fiscal.md) | Fórmulas, memória de cálculo, premissas |
 | [`docs/referencia-reforma.md`](docs/referencia-reforma.md) | Cronograma e fundamentos legais |
 | [`docs/parametrizacao.md`](docs/parametrizacao.md) | Como adicionar/alterar parâmetros |
+| [`docs/paleta-marca.md`](docs/paleta-marca.md) | Paleta Di Blasi e conformidade de contraste |
 | [`docs/checklist.md`](docs/checklist.md) | Definition of Done |
 | [`docs/especificacao-tecnica.md`](docs/especificacao-tecnica.md) | Especificação original |
+
+---
+
+## Identidade visual
+
+A interface usa a paleta da **Di Blasi Pizzas Artesanais** — preto
+estrutural (`#1a1a1a`) com vermelho de acento (`#ff0000`), com modo
+escuro completo e conformidade WCAG 2.1 AA verificada.
+
+Regime → cor:
+
+| Regime | Cor |
+|---|---|
+| Simples Nacional | preto `#1a1a1a` |
+| Lucro Presumido | vermelho `#ff0000` |
+| Lucro Real | grafite `#55595c` |
 
 ---
 

@@ -3,17 +3,15 @@ import { SimulatorStore } from '../../core/services/simulator-store';
 import { ROTULO_REGIME, type RegimeTributario } from '../../core/fiscal';
 import { ANOS_SIMULAVEIS } from '../../core/fiscal/params/cronograma-reforma';
 import { LineChart } from '../../shared/charts/line-chart';
+import {
+  CORES_REGIME,
+  formatarMoedaCompacta,
+  formatarPercentual,
+} from '../../shared/charts/paleta';
 import { Card } from '../../shared/ui/card';
 import { CurrencyBrPipe } from '../../shared/pipes/currency-br';
 import { CurrencyCompactBrPipe } from '../../shared/pipes/currency-compact-br';
 import { PercentBrPipe } from '../../shared/pipes/percent-br';
-
-/** Cores por regime — consistentes em todo o app. */
-const CORES_REGIME: Readonly<Record<RegimeTributario, string>> = {
-  'simples-nacional': '#2563eb',
-  'lucro-presumido': '#d97706',
-  'lucro-real': '#059669',
-};
 
 /**
  * Página de projeção 2026–2033: evolução da carga tributária dos três
@@ -101,10 +99,8 @@ export class Projecao {
   protected readonly corRegime = (regime: RegimeTributario): string => CORES_REGIME[regime];
 
   /** Formata um número como percentual para o tooltip. */
-  protected readonly formatoPercentual = (valor: number): string =>
-    `${valor.toFixed(2)}%`;
+  protected readonly formatoPercentual = formatarPercentual;
 
   /** Formata um número como moeda compacta para o tooltip. */
-  protected readonly formatoMoeda = (valor: number): string =>
-    `R$ ${valor.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`;
+  protected readonly formatoMoeda = formatarMoedaCompacta;
 }

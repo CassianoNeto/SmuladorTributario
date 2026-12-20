@@ -79,7 +79,7 @@
 }
 
 .parametros__input:focus-visible {
-  border-color: var(--color-primary);
+  border-color: var(--color-marca);
   outline: none;
   box-shadow: var(--focus-ring);
 }
@@ -127,7 +127,7 @@
 }
 
 .parametros__toggle input {
-  accent-color: var(--color-primary);
+  accent-color: var(--color-marca);
   height: 1.1rem;
   margin-top: 0.15rem;
   width: 1.1rem;

@@ -46,8 +46,8 @@
 }
 
 .dre__regime-btn--ativo {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  border-color: var(--color-marca);
+  color: var(--color-marca-texto);
   font-weight: 600;
 }
 
@@ -250,5 +250,5 @@
 }
 
 .dre__aviso a {
-  color: var(--color-primary);
+  color: var(--color-marca-texto);
 }

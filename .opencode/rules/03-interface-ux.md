@@ -95,24 +95,36 @@
 
 ## Design tokens
 
-Definidos em `app/src/styles/_tokens.scss`:
+Definidos em `app/src/styles/_tokens.scss`. A paleta segue a identidade
+visual da **Di Blasi Pizzas Artesanais** (preto `#1a1a1a` + vermelho
+`#ff0000`). Detalhes em [`docs/paleta-marca.md`](../../../docs/paleta-marca.md).
 
 ```scss
 :root {
-  --color-regime-simples: #2563eb;
-  --color-regime-presumido: #d97706;
-  --color-regime-lucro-real: #059669;
-  --color-alerta-critico: #dc2626;
-  --color-alerta-alto: #ea580c;
-  --color-alerta-medio: #ca8a04;
-  --color-alerta-info: #0891b2;
+  --color-marca: #ff0000;        // acento da marca
+  --color-marca-texto: #c10000;  // vermelho escurecido para texto (AA)
+  --color-primary: #1a1a1a;      // preto estrutural
+
+  --color-regime-simples: #1a1a1a;
+  --color-regime-presumido: #ff0000;
+  --color-regime-lucro-real: #55595c;
+
+  --color-alerta-critico: #d90000;
+  --color-alerta-alto: #ff3b3b;
+  --color-alerta-medio: #b8860b;
+  --color-alerta-info: #55595c;
+
   --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem;
   --space-4: 1rem;   --space-6: 1.5rem;  --space-8: 2rem;
-  --radius-sm: 4px; --radius-md: 8px;   --radius-lg: 12px;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius-sm: 4px; --radius-md: 10px;   --radius-lg: 15px;
+  --font-sans: 'Myriad Pro', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Consolas', 'JetBrains Mono', ui-monospace, monospace;
 }
 ```
 
 - **Nunca** usar cor literal (`#ff0000`) em componentes. Use tokens.
+- **Exceção única:** `shared/charts/paleta.ts` — o `chart.js` desenha em
+  canvas e não resolve `var()`. Mesmo assim, é a única fonte de cor
+  literal para gráficos.
 - Espaçamentos e fontes sempre via tokens.

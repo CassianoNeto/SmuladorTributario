@@ -90,9 +90,9 @@ export function criarPresetPizzariaMedia(): SimuladorInputs {
 
   return {
     empresa: {
-      nome: 'Pizzaria Bella Napoli ME',
-      uf: 'SP',
-      municipio: 'São Paulo',
+      nome: 'Di Blasi Pizzas Artesanais — Unidade Batel',
+      uf: 'PR',
+      municipio: 'Curitiba',
       rbt12: receitaMensal.mul(12),
       anoSimulacao: 2026,
       aliquotaCbsCheiaRef: new Decimal('0.088'),
