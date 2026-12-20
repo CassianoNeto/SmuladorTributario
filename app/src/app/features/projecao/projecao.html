@@ -1,0 +1,86 @@
+<div class="projecao">
+  <header class="projecao__header">
+    <div>
+      <h1 class="projecao__titulo">Projeção 2026–2033</h1>
+      <p class="projecao__subtitulo">
+        Evolução da carga tributária dos três regimes ao longo da transição
+        da Reforma Tributária (EC 132/2023 e LC 214/2025).
+      </p>
+    </div>
+  </header>
+
+  <app-card
+    titulo="Evolução da carga tributária"
+    subtitulo="Percentual sobre a receita bruta, por regime, em cada ano da transição"
+  >
+    <app-line-chart
+      [labels]="anos"
+      [series]="seriePercentual()"
+      rotuloY="% sobre a receita bruta"
+      [ariaLabel]="'Evolução da carga tributária percentual entre 2026 e 2033 para os três regimes tributários'"
+      [formatoTooltip]="formatoPercentual"
+      [altura]="320"
+    />
+  </app-card>
+
+  <app-card
+    titulo="Carga tributária total"
+    subtitulo="Valor absoluto dos tributos apurados por ano e regime"
+  >
+    <app-line-chart
+      [labels]="anos"
+      [series]="serieTotal()"
+      rotuloY="Tributos (R$)"
+      ariaLabel="Evolução da carga tributária total em reais entre 2026 e 2033 para os três regimes"
+      [formatoTooltip]="formatoMoeda"
+      [altura]="320"
+    />
+  </app-card>
+
+  <app-card titulo="Lucro líquido projetado" subtitulo="Resultado após tributos por ano e regime">
+    <app-line-chart
+      [labels]="anos"
+      [series]="serieLucro()"
+      rotuloY="Lucro líquido (R$)"
+      ariaLabel="Evolução do lucro líquido entre 2026 e 2033 para os três regimes tributários"
+      [formatoTooltip]="formatoMoeda"
+      [altura]="320"
+    />
+  </app-card>
+
+  <app-card titulo="Série histórica detalhada">
+    <div class="projecao__scroll">
+      <table class="projecao__tabela">
+        <caption class="sr-only">
+          Série histórica da carga tributária e lucro líquido por ano e regime
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" class="projecao__th projecao__th--ano">Ano</th>
+            @for (regime of regimes; track regime) {
+              <th scope="col" class="projecao__th" [style.border-top-color]="corRegime(regime)">
+                {{ regime === 'simples-nacional' ? 'Simples Nacional' : regime === 'lucro-presumido' ? 'Lucro Presumido' : 'Lucro Real' }}
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (linha of tabela(); track linha.ano) {
+            <tr>
+              <th scope="row" class="projecao__th projecao__th--ano">{{ linha.ano }}</th>
+              @for (item of linha.regimes; track item.regime) {
+                <td class="projecao__td">
+                  <span class="projecao__td-valor">{{ item.cargaTotal | currencyBr }}</span>
+                  <span class="projecao__td-pct">{{ item.cargaPercentual | percentBr }}</span>
+                  <span class="projecao__td-lucro">
+                    Lucro: {{ item.lucroLiquido | currencyCompactBr }}
+                  </span>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </app-card>
+</div>

@@ -1,0 +1,155 @@
+.comparativo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.comparativo__header {
+  display: flex;
+}
+
+.comparativo__titulo {
+  color: var(--color-text);
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.comparativo__subtitulo {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin: var(--space-1) 0 0;
+  max-width: 68ch;
+}
+
+.comparativo__cartoes {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.comparativo__cartao {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.comparativo__cartao-topo {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+  justify-content: space-between;
+}
+
+.comparativo__cartao-titulo {
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  margin: 0;
+}
+
+.comparativo__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.comparativo__item {
+  border-bottom: 1px dashed var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-bottom: var(--space-2);
+}
+
+.comparativo__item dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.comparativo__item dd {
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  margin: 0;
+}
+
+.comparativo__item--negativo dd {
+  color: var(--color-text-positive);
+}
+
+.comparativo__item--positivo dd {
+  color: var(--color-text-negative);
+}
+
+.comparativo__pct {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+  margin-left: var(--space-2);
+}
+
+// --- Cascata ---
+.comparativo__cascata {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.comparativo__cascata-item {
+  align-items: center;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 200px 1fr 140px;
+}
+
+.comparativo__cascata-rotulo {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.comparativo__cascata-barra {
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-sm);
+  display: block;
+  height: 1.4rem;
+  overflow: hidden;
+}
+
+.comparativo__cascata-preenchimento {
+  border-radius: var(--radius-sm);
+  display: block;
+  height: 100%;
+  min-width: 2px;
+}
+
+.comparativo__cascata-valor {
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .comparativo__cascata-item {
+    grid-template-columns: 1fr;
+  }
+
+  .comparativo__cascata-valor {
+    text-align: left;
+  }
+}

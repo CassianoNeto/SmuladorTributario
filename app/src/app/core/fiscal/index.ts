@@ -100,6 +100,8 @@ export * from './params/parametros-gerais';
 
 // --- Motor ---
 export {
+  CANAIS,
+  CATEGORIAS,
   ROTULO_CANAL,
   ROTULO_CATEGORIA,
   calcularBasesCalculo,

@@ -1,0 +1,189 @@
+<div class="parametros">
+  <header class="parametros__header">
+    <div>
+      <h1 class="parametros__titulo">Parâmetros da Empresa</h1>
+      <p class="parametros__subtitulo">
+        Identificação, enquadramento e parâmetros fiscais da operação. Todos
+        os valores abaixo alimentam o motor de cálculo.
+      </p>
+    </div>
+    <button type="button" class="parametros__preset" (click)="restaurarPreset()">
+      Restaurar preset de pizzaria
+    </button>
+  </header>
+
+  <div class="parametros__grade">
+    <app-card titulo="Identificação">
+      <div class="parametros__form">
+        <label class="parametros__campo">
+          <span class="parametros__rotulo">Nome da empresa</span>
+          <input
+            class="parametros__input"
+            type="text"
+            [value]="empresa().nome"
+            (input)="atualizarTexto('nome', $any($event.target).value)"
+          />
+        </label>
+
+        <label class="parametros__campo">
+          <span class="parametros__rotulo">Município</span>
+          <input
+            class="parametros__input"
+            type="text"
+            [value]="empresa().municipio"
+            (input)="atualizarTexto('municipio', $any($event.target).value)"
+          />
+        </label>
+
+        <label class="parametros__campo">
+          <span class="parametros__rotulo">UF</span>
+          <select
+            class="parametros__input"
+            [value]="empresa().uf"
+            (change)="atualizarUf($any($event.target).value)"
+          >
+            @for (uf of ufs; track uf) {
+              <option [value]="uf">{{ uf }}</option>
+            }
+          </select>
+          <span class="parametros__ajuda">
+            Define a alíquota interna de ICMS e o DIFAL.
+          </span>
+        </label>
+
+        <label class="parametros__campo">
+          <span class="parametros__rotulo">Ano em simulação</span>
+          <select
+            class="parametros__input"
+            [value]="empresa().anoSimulacao"
+            (change)="atualizarAno(+$any($event.target).value)"
+          >
+            @for (ano of anos; track ano) {
+              <option [value]="ano">{{ ano }}</option>
+            }
+          </select>
+          <span class="parametros__ajuda">
+            Define o cronograma da Reforma Tributária aplicado.
+          </span>
+        </label>
+      </div>
+    </app-card>
+
+    <app-card titulo="Faixa do Simples Nacional">
+      <div class="parametros__form">
+        <label class="parametros__campo">
+          <span class="parametros__rotulo">RBT12 (receita bruta em 12 meses)</span>
+          <input
+            class="parametros__input"
+            type="number"
+            step="100"
+            min="0"
+            [value]="rbt12().toFixed(2)"
+            (input)="atualizarRbt12($any($event.target).value)"
+          />
+          <span class="parametros__ajuda">
+            Define a faixa e a alíquota efetiva do DAS.
+          </span>
+        </label>
+
+        <dl class="parametros__derivados">
+          <div class="parametros__derivado">
+            <dt>Receita mensal equivalente</dt>
+            <dd>{{ receitaMensal() | currencyBr }}</dd>
+          </div>
+          <div class="parametros__derivado">
+            <dt>RBT12 informado</dt>
+            <dd>{{ rbt12() | currencyBr }}</dd>
+          </div>
+        </dl>
+      </div>
+    </app-card>
+
+    <app-card titulo="Parâmetros da Reforma Tributária">
+      <div class="parametros__form">
+        <label class="parametros__campo">
+          <span class="parametros__rotulo">Alíquota de referência da CBS (%)</span>
+          <input
+            class="parametros__input"
+            type="number"
+            step="0.1"
+            min="0"
+            max="100"
+            [value]="paraPercentual(empresa().aliquotaCbsCheiaRef)"
+            (input)="atualizarAliquota('aliquotaCbsCheiaRef', $any($event.target).value)"
+          />
+          <span class="parametros__ajuda">
+            Alíquota cheia em regime maduro (referência: 8,80%).
+          </span>
+        </label>
+
+        <label class="parametros__campo">
+          <span class="parametros__rotulo">Alíquota de referência do IBS (%)</span>
+          <input
+            class="parametros__input"
+            type="number"
+            step="0.1"
+            min="0"
+            max="100"
+            [value]="paraPercentual(empresa().aliquotaIbsCheiaRef)"
+            (input)="atualizarAliquota('aliquotaIbsCheiaRef', $any($event.target).value)"
+          />
+          <span class="parametros__ajuda">
+            Alíquota cheia em regime maduro (referência: 17,70%).
+          </span>
+        </label>
+
+        <label class="parametros__campo">
+          <span class="parametros__rotulo">Redutor setorial de alimentação (%)</span>
+          <input
+            class="parametros__input"
+            type="number"
+            step="1"
+            min="0"
+            max="100"
+            [value]="paraPercentual(empresa().redutorAlimentacaoPct)"
+            (input)="atualizarAliquota('redutorAlimentacaoPct', $any($event.target).value)"
+          />
+          <span class="parametros__ajuda">
+            Redução nas alíquotas de IBS e CBS para alimentação preparada
+            (LC 214/2025 — padrão 40%).
+          </span>
+        </label>
+      </div>
+    </app-card>
+
+    <app-card titulo="Enquadramento e opções fiscais">
+      <div class="parametros__form">
+        <label class="parametros__toggle">
+          <input
+            type="checkbox"
+            [checked]="empresa().enquadramentoStBebidas"
+            (change)="alternarSt()"
+          />
+          <span>
+            <strong>Bebidas já sofreram ICMS-ST na entrada</strong>
+            <span class="parametros__ajuda">
+              Quando ativo, a receita com ST é abatida da base do ICMS para
+              evitar bitributação.
+            </span>
+          </span>
+        </label>
+
+        <label class="parametros__toggle">
+          <input
+            type="checkbox"
+            [checked]="empresa().vedacaoCreditosAlimentacao"
+            (change)="alternarVedacao()"
+          />
+          <span>
+            <strong>Vedação de créditos (regime específico de alimentação)</strong>
+            <span class="parametros__ajuda">
+              Quando ativo, os itens vedados não geram crédito fiscal. Desative
+              para simular o regime regular.
+            </span>
+          </span>
+        </label>
+      </div>
+    </app-card>
+  </div>
+</div>

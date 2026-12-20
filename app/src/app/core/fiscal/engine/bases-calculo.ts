@@ -35,7 +35,7 @@ export const CATEGORIAS: readonly CategoriaSku[] = [
 ];
 
 /** Rótulos amigáveis dos canais. */
-export const ROTULO_CANAL: Readonly<Record<string, string>> = {
+export const ROTULO_CANAL: Readonly<Record<CanalVenda, string>> = {
   'salao': 'Salão (Presencial)',
   'balcao-takeaway': 'Balcão / Retirada (Takeaway)',
   'delivery-proprio': 'Delivery Próprio (WhatsApp / App Próprio)',

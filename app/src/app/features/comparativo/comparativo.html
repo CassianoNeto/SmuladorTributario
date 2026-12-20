@@ -1,0 +1,97 @@
+<div class="comparativo">
+  <header class="comparativo__header">
+    <div>
+      <h1 class="comparativo__titulo">Comparativo Sem Reforma vs. Com Reforma</h1>
+      <p class="comparativo__subtitulo">
+        Impacto da Reforma Tributária sobre a carga tributária de cada
+        regime em {{ ano() }}, comparado à regra vigente em 2026.
+      </p>
+    </div>
+  </header>
+
+  <app-card
+    titulo="Imposto total por regime"
+    subtitulo="Carga tributária total mensal, sem reforma e com reforma"
+  >
+    <app-bar-chart
+      [labels]="['Simples Nacional', 'Lucro Presumido', 'Lucro Real']"
+      [series]="serieGrafico()"
+      rotuloY="Tributos (R$)"
+      ariaLabel="Comparativo da carga tributária total sem reforma e com reforma para os três regimes tributários"
+      [formatoTooltip]="formatoMoeda"
+      [altura]="320"
+    />
+  </app-card>
+
+  <app-card titulo="Detalhamento por regime">
+    <div class="comparativo__cartoes">
+      @for (item of comparativo(); track item.regime) {
+        <article class="comparativo__cartao" [style.border-top-color]="item.cor">
+          <header class="comparativo__cartao-topo">
+            <h2 class="comparativo__cartao-titulo">{{ item.rotulo }}</h2>
+            @if (item.regimeOtimo) {
+              <app-badge variante="informativo">Regime ótimo</app-badge>
+            }
+          </header>
+
+          <dl class="comparativo__lista">
+            <div class="comparativo__item">
+              <dt>Sem Reforma (2026)</dt>
+              <dd>
+                {{ item.semReforma | currencyBr }}
+                <span class="comparativo__pct">{{ item.semPercentual | percentBr }}</span>
+              </dd>
+            </div>
+            <div class="comparativo__item">
+              <dt>Com Reforma ({{ ano() }})</dt>
+              <dd>
+                {{ item.comReforma | currencyBr }}
+                <span class="comparativo__pct">{{ item.comPercentual | percentBr }}</span>
+              </dd>
+            </div>
+            <div
+              class="comparativo__item"
+              [class.comparativo__item--negativo]="item.delta.isNegative()"
+              [class.comparativo__item--positivo]="item.delta.gt(0)"
+            >
+              <dt>Delta de carga tributária</dt>
+              <dd>
+                {{ item.delta | currencyBr }}
+                <span class="comparativo__pct">{{ item.deltaPercentual | percentBr }} da receita</span>
+              </dd>
+            </div>
+            <div
+              class="comparativo__item"
+              [class.comparativo__item--negativo]="item.deltaLucro.isNegative()"
+              [class.comparativo__item--positivo]="item.deltaLucro.gt(0)"
+            >
+              <dt>Delta de lucro líquido</dt>
+              <dd>{{ item.deltaLucro | currencyBr }}</dd>
+            </div>
+          </dl>
+        </article>
+      }
+    </div>
+  </app-card>
+
+  <app-card
+    titulo="Cascata da DRE — regime ótimo"
+    subtitulo="Da receita bruta ao lucro líquido, no cenário com reforma"
+  >
+    <ul class="comparativo__cascata">
+      @for (passo of cascata(); track passo.rotulo) {
+        <li class="comparativo__cascata-item">
+          <span class="comparativo__cascata-rotulo">{{ passo.rotulo }}</span>
+          <span class="comparativo__cascata-barra">
+            <span
+              class="comparativo__cascata-preenchimento"
+              [style.background]="passo.cor"
+              [style.width.%]="larguraCascata(passo.valor)"
+            ></span>
+          </span>
+          <span class="comparativo__cascata-valor">{{ passo.valor | currencyBr }}</span>
+        </li>
+      }
+    </ul>
+  </app-card>
+</div>

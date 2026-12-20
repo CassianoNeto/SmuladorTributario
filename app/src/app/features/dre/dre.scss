@@ -55,6 +55,28 @@
   border-color: var(--color-regime-lucro-real);
 }
 
+.dre__acoes {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+.dre__acao {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-4);
+}
+
+.dre__acao:hover {
+  background: var(--color-surface-hover);
+}
+
 // --- KPIs ---
 .dre__kpis {
   display: grid;

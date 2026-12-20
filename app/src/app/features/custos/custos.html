@@ -1,0 +1,178 @@
+<div class="custos">
+  <header class="custos__header">
+    <div>
+      <h1 class="custos__titulo">CMV e Despesas Operacionais</h1>
+      <p class="custos__subtitulo">
+        Insumos com flag de crédito fiscal, despesas operacionais e folha.
+        A ausência de nota fiscal idônea ou o regime do fornecedor
+        determinam o aproveitamento de créditos.
+      </p>
+    </div>
+    <div class="custos__totais">
+      <div class="custos__total">
+        <span class="custos__total-rotulo">CMV mensal</span>
+        <span class="custos__total-valor">{{ totalCmv() | currencyBr }}</span>
+        <span class="custos__total-pct">{{ percentual(totalCmv()) | percentBr }}</span>
+      </div>
+      <div class="custos__total">
+        <span class="custos__total-rotulo">Despesas mensais</span>
+        <span class="custos__total-valor">{{ totalDespesas() | currencyBr }}</span>
+        <span class="custos__total-pct">{{ percentual(totalDespesas()) | percentBr }}</span>
+      </div>
+    </div>
+  </header>
+
+  <app-card
+    titulo="Insumos do CMV"
+    subtitulo="Valor de compra mensal por insumo, com os flags que determinam o crédito fiscal"
+  >
+    <div class="custos__scroll">
+      <table class="custos__tabela">
+        <caption class="sr-only">Relação de insumos do custo das mercadorias vendidas</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="custos__th">Insumo</th>
+            <th scope="col" class="custos__th custos__th--num">Valor de compra</th>
+            <th scope="col" class="custos__th custos__th--num">% sobre receita</th>
+            <th scope="col" class="custos__th">NF idônea</th>
+            <th scope="col" class="custos__th">Fornecedor</th>
+            <th scope="col" class="custos__th">Vedado ao crédito</th>
+            <th scope="col" class="custos__th custos__th--num">ICMS-ST na entrada</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (insumo of insumos(); track insumo.id) {
+            <tr>
+              <th scope="row" class="custos__th custos__th--rotulo">{{ insumo.rotulo }}</th>
+              <td class="custos__td">
+                <input
+                  class="custos__input"
+                  type="number"
+                  step="50"
+                  min="0"
+                  [value]="insumo.valorCompraMensal.toFixed(2)"
+                  [attr.aria-label]="'Valor de compra — ' + insumo.rotulo"
+                  (input)="atualizarInsumo(insumo, $any($event.target).value)"
+                />
+              </td>
+              <td class="custos__td custos__td--num">
+                {{ percentual(insumo.valorCompraMensal) | percentBr }}
+              </td>
+              <td class="custos__td custos__td--centro">
+                <button
+                  type="button"
+                  class="custos__flag"
+                  [class.custos__flag--ativo]="insumo.temNotaFiscalIdonea"
+                  [attr.aria-pressed]="insumo.temNotaFiscalIdonea"
+                  [attr.aria-label]="'Nota fiscal idônea de ' + insumo.rotulo"
+                  (click)="alternarNota(insumo)"
+                >
+                  {{ insumo.temNotaFiscalIdonea ? 'Sim' : 'Não' }}
+                </button>
+              </td>
+              <td class="custos__td custos__td--centro">
+                <app-badge variante="neutro">{{ rotuloOrigem(insumo.origemFornecedor) }}</app-badge>
+              </td>
+              <td class="custos__td custos__td--centro">
+                <button
+                  type="button"
+                  class="custos__flag"
+                  [class.custos__flag--vedado]="insumo.vedadoAoCredito"
+                  [attr.aria-pressed]="insumo.vedadoAoCredito"
+                  [attr.aria-label]="'Vedado ao crédito — ' + insumo.rotulo"
+                  (click)="alternarVedacao(insumo)"
+                >
+                  {{ insumo.vedadoAoCredito ? 'Sim' : 'Não' }}
+                </button>
+              </td>
+              <td class="custos__td custos__td--num">
+                {{ insumo.icmsStPagoEntrada | currencyBr }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </app-card>
+
+  <app-card titulo="Despesas operacionais">
+    <div class="custos__scroll">
+      <table class="custos__tabela">
+        <caption class="sr-only">Relação de despesas operacionais</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="custos__th">Despesa</th>
+            <th scope="col" class="custos__th">Grupo</th>
+            <th scope="col" class="custos__th custos__th--num">Valor mensal</th>
+            <th scope="col" class="custos__th">Tipo</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (despesa of despesas(); track despesa.id) {
+            <tr>
+              <th scope="row" class="custos__th custos__th--rotulo">{{ despesa.rotulo }}</th>
+              <td class="custos__td">{{ despesa.grupo }}</td>
+              <td class="custos__td">
+                <input
+                  class="custos__input"
+                  type="number"
+                  step="50"
+                  min="0"
+                  [value]="despesa.valorMensal.toFixed(2)"
+                  [attr.aria-label]="'Valor mensal — ' + despesa.rotulo"
+                  (input)="atualizarDespesa(despesa.id, $any($event.target).value)"
+                />
+              </td>
+              <td class="custos__td custos__td--centro">
+                <app-badge variante="neutro">
+                  {{ despesa.pessoaJuridica ? 'PJ' : 'PF' }}
+                </app-badge>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </app-card>
+
+  <app-card titulo="Folha de pagamento e encargos">
+    <dl class="custos__folha">
+      <div class="custos__folha-item">
+        <dt>Salários brutos</dt>
+        <dd>{{ folha().salariosBrutos | currencyBr }}</dd>
+      </div>
+      <div class="custos__folha-item">
+        <dt>Pró-labore</dt>
+        <dd>{{ folha().proLabore | currencyBr }}</dd>
+      </div>
+      <div class="custos__folha-item">
+        <dt>13º e férias provisionados</dt>
+        <dd>{{ folha().decimoTerceiroFerias | currencyBr }}</dd>
+      </div>
+      <div class="custos__folha-item">
+        <dt>FGTS (8%)</dt>
+        <dd>{{ folha().fgts | currencyBr }}</dd>
+      </div>
+      <div class="custos__folha-item">
+        <dt>INSS patronal (CPP)</dt>
+        <dd>{{ folha().inssPatronal | currencyBr }}</dd>
+      </div>
+      <div class="custos__folha-item">
+        <dt>RAT / FAP</dt>
+        <dd>{{ folha().ratFap | currencyBr }}</dd>
+      </div>
+      <div class="custos__folha-item">
+        <dt>Terceiros (Sistema S)</dt>
+        <dd>{{ folha().terceirosSistemaS | currencyBr }}</dd>
+      </div>
+      <div class="custos__folha-item">
+        <dt>Vale-transporte</dt>
+        <dd>{{ folha().valeTransporte | currencyBr }}</dd>
+      </div>
+      <div class="custos__folha-item">
+        <dt>Vale-alimentação / refeição</dt>
+        <dd>{{ folha().valeAlimentacao | currencyBr }}</dd>
+      </div>
+    </dl>
+  </app-card>
+</div>

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SimulatorStore } from '../../core/services/simulator-store';
+import { ExportService } from '../../core/services/export-service';
 import {
   ROTULO_REGIME,
   type DreNode,
@@ -27,6 +28,7 @@ import { Badge } from '../../shared/ui/badge';
 })
 export class Dre {
   protected readonly store = inject(SimulatorStore);
+  protected readonly exportador = inject(ExportService);
 
   /** Regimehighlighted na tabela. */
   protected readonly regimeFoco = signal<RegimeTributario>('simples-nacional');
@@ -96,6 +98,19 @@ export class Dre {
   /** Seleciona o regime em foco. */
   protected focarRegime(regime: RegimeTributario): void {
     this.regimeFoco.set(regime);
+  }
+
+  /** Exporta a simulação completa em CSV (compatível com Excel). */
+  protected exportarCsv(): void {
+    this.exportador.exportarCsv(this.store.resultado());
+  }
+
+  /** Abre o relatório imprimível (para conversão em PDF). */
+  protected imprimirRelatorio(): void {
+    this.exportador.imprimirRelatorio(
+      this.store.resultado(),
+      this.store.inputs().empresa.nome,
+    );
   }
 }
 

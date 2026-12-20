@@ -1,0 +1,98 @@
+<div class="receitas">
+  <header class="receitas__header">
+    <div>
+      <h1 class="receitas__titulo">Matriz de Receitas</h1>
+      <p class="receitas__subtitulo">
+        Receita por canal de venda × categoria de SKU. É a granularidade que
+        permite calcular comissões de marketplace, segregar ICMS-ST e aplicar
+        o redutor de alimentação apenas onde ele cabe.
+      </p>
+    </div>
+    <div class="receitas__total">
+      <span class="receitas__total-rotulo">Receita bruta mensal</span>
+      <span class="receitas__total-valor">{{ receitaBruta() | currencyBr }}</span>
+    </div>
+  </header>
+
+  <app-card titulo="Matriz canal × categoria">
+    <div class="receitas__scroll">
+      <table class="receitas__tabela">
+        <caption class="sr-only">
+          Matriz de receitas por canal de venda e categoria de SKU
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" class="receitas__th receitas__th--canal">Canal</th>
+            <th scope="col" class="receitas__th">Categoria de SKU</th>
+            @for (canal of canais; track canal) {
+              <th scope="col" class="receitas__th receipts-num">{{ rotuloCanal[canal] }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (categoria of categorias; track categoria) {
+            <tr>
+              <th scope="row" class="receitas__th receitas__th--canal" rowspan="1">
+                {{ rotuloCategoria[categoria] }}
+              </th>
+              @for (canal of canais; track canal) {
+                @for (linha of matriz(); track linha.canal + linha.categoria) {
+                  @if (linha.categoria === categoria && linha.canal === canal) {
+                    <td class="receitas__td">
+                      <input
+                        class="receitas__input"
+                        type="number"
+                        step="100"
+                        min="0"
+                        [value]="linha.valor.toFixed(2)"
+                        [attr.aria-label]="rotuloCanal[canal] + ' — ' + rotuloCategoria[categoria]"
+                        (input)="atualizar(linha, $any($event.target).value)"
+                      />
+                    </td>
+                  }
+                }
+              }
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr class="receitas__total-linha">
+            <th scope="row" class="receitas__th" colspan="2">Total por canal</th>
+            @for (canal of canais; track canal) {
+              <td class="receitas__td receitas__td--total">
+                {{ totaisPorCanal().get(canal) | currencyBr }}
+              </td>
+            }
+          </tr>
+          <tr class="receitas__total-linha">
+            <th scope="row" class="receitas__th" colspan="2">Participação no total</th>
+            @for (canal of canais; track canal) {
+              <td class="receitas__td receitas__td--total">
+                {{ participacao(totaisPorCanal().get(canal)!) | percentBr }}
+              </td>
+            }
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="receitas__resumo">
+      <div class="receitas__resumo-bloco">
+        <h3 class="receitas__resumo-titulo">Total por categoria</h3>
+        <ul class="receitas__resumo-lista">
+          @for (categoria of categorias; track categoria) {
+            <li class="receitas__resumo-item">
+              <span class="receitas__resumo-rotulo">{{ rotuloCategoria[categoria] }}</span>
+              <span class="receitas__resumo-valor">
+                {{ totaisPorCategoria().get(categoria) | currencyBr }}
+              </span>
+              <span class="receitas__resumo-pct">
+                {{ participacao(totaisPorCategoria().get(categoria)!) | percentBr }}
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </app-card>
+</div>
