@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md",
+    ".opencode/rules/00-arquitetura.md",
+    ".opencode/rules/01-convencoes-codigo.md",
+    ".opencode/rules/02-motor-fiscal.md",
+    ".opencode/rules/03-interface-ux.md",
+    ".opencode/rules/04-testes-qualidade.md"
+  ],
+  "autoshare": false,
+  "autoupdate": true,
+  "permission": {
+    "edit": "allow",
+    "bash": "allow",
+    "webfetch": "allow"
+  }
+}

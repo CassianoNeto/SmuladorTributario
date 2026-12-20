@@ -1,0 +1,44 @@
+# Dependências
+node_modules/
+.pnp
+.pnp.js
+
+# Build
+dist/
+tmp/
+out-tsc/
+.angular/
+app/dist/
+
+# Testes
+coverage/
+*.lcov
+
+# Ambiente
+.env
+.env.local
+.env.*.local
+
+# Editores
+.idea/
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# SO
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# Cache de ferramentas
+.cache/
+.parcel-cache/
+.eslintcache

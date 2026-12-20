@@ -1,0 +1,56 @@
+.badge {
+  align-items: center;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 0.3rem 0.6rem;
+  white-space: nowrap;
+}
+
+.badge--simples-nacional {
+  background: color-mix(in srgb, var(--color-regime-simples) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-regime-simples) 35%, transparent);
+  color: var(--color-regime-simples);
+}
+
+.badge--lucro-presumido {
+  background: color-mix(in srgb, var(--color-regime-presumido) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-regime-presumido) 35%, transparent);
+  color: var(--color-regime-presumido);
+}
+
+.badge--lucro-real {
+  background: color-mix(in srgb, var(--color-regime-lucro-real) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-regime-lucro-real) 35%, transparent);
+  color: var(--color-regime-lucro-real);
+}
+
+.badge--critico {
+  background: color-mix(in srgb, var(--color-alerta-critico) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-alerta-critico) 40%, transparent);
+  color: var(--color-alerta-critico);
+}
+
+.badge--alto {
+  background: color-mix(in srgb, var(--color-alerta-alto) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-alerta-alto) 40%, transparent);
+  color: var(--color-alerta-alto);
+}
+
+.badge--medio {
+  background: color-mix(in srgb, var(--color-alerta-medio) 14%, transparent);
+  border-color: color-mix(in srgb, var(--color-alerta-medio) 40%, transparent);
+  color: var(--color-alerta-medio);
+}
+
+.badge--informativo {
+  background: color-mix(in srgb, var(--color-alerta-info) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-alerta-info) 40%, transparent);
+  color: var(--color-alerta-info);
+}

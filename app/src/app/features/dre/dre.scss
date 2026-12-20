@@ -1,0 +1,232 @@
+.dre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.dre__header {
+  align-items: flex-end;
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+}
+
+.dre__titulo {
+  color: var(--color-text);
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.dre__subtitulo {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin: var(--space-1) 0 0;
+}
+
+.dre__regimes {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.dre__regime-btn {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  display: flex;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+
+.dre__regime-btn--ativo {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.dre__regime-btn--otimo {
+  border-color: var(--color-regime-lucro-real);
+}
+
+// --- KPIs ---
+.dre__kpis {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+// --- Tabela ---
+.dre__tabela-scroll {
+  overflow-x: auto;
+}
+
+.dre__tabela {
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  min-width: 1100px;
+  width: 100%;
+}
+
+.dre__th {
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  padding: var(--space-2) var(--space-3);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dre__th--rotulo {
+  left: 0;
+  min-width: 280px;
+  position: sticky;
+  text-align: left;
+  z-index: 1;
+}
+
+.dre__th--bloco {
+  border-left: 1px solid var(--color-border-strong);
+  text-align: center;
+}
+
+.dre__td {
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  padding: var(--space-2) var(--space-3);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dre__tr--resultado .dre__td,
+.dre__tr--resultado .dre__th--rotulo {
+  background: var(--color-primary-soft);
+  font-weight: 700;
+}
+
+.dre__td--delta {
+  border-left: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.dre__td--positivo {
+  color: var(--color-text-negative);
+}
+
+.dre__td--negativo {
+  color: var(--color-text-positive);
+}
+
+// --- Memória de cálculo ---
+.dre__memoria-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dre__memoria-item {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.dre__memoria-resumo {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: var(--space-3);
+  list-style: none;
+  padding: var(--space-3) var(--space-4);
+}
+
+.dre__memoria-resumo::-webkit-details-marker {
+  display: none;
+}
+
+.dre__memoria-resumo:hover {
+  background: var(--color-surface-hover);
+}
+
+.dre__memoria-sigla {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  min-width: 3rem;
+  padding: 0.15rem 0.4rem;
+  text-align: center;
+}
+
+.dre__memoria-rotulo {
+  color: var(--color-text);
+  flex: 1;
+  font-size: var(--font-size-sm);
+}
+
+.dre__memoria-valor {
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.dre__memoria-detalhe {
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin: 0;
+  padding: var(--space-4);
+}
+
+.dre__memoria-linha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.dre__memoria-linha dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.dre__memoria-linha dd {
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.dre__memoria-destaque {
+  font-weight: 700;
+}
+
+.dre__vazio {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.dre__aviso {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.dre__aviso a {
+  color: var(--color-primary);
+}

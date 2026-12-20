@@ -1,0 +1,183 @@
+<div class="dre">
+  <header class="dre__header">
+    <div>
+      <h1 class="dre__titulo">DRE Comparativa</h1>
+      <p class="dre__subtitulo">
+        @if (metodo() === 'com-reforma') {
+          Cenário com Reforma Tributária — ano {{ ano() }}
+        } @else {
+          Cenário sem Reforma — regra vigente em 2026
+        }
+      </p>
+    </div>
+
+    <div class="dre__regimes" role="group" aria-label="Regime em foco">
+      @for (resultado of resultados(); track resultado.regime) {
+        <button
+          type="button"
+          class="dre__regime-btn"
+          [class.dre__regime-btn--ativo]="regimeFoco() === resultado.regime"
+          [class.dre__regime-btn--otimo]="resultados().indexOf(resultado) === indiceOtimo()"
+          [attr.aria-pressed]="regimeFoco() === resultado.regime"
+          (click)="focarRegime(resultado.regime)"
+        >
+          <span>{{ resultado.regime === 'simples-nacional' ? 'Simples' : resultado.regime === 'lucro-presumido' ? 'Presumido' : 'Lucro Real' }}</span>
+          @if (resultados().indexOf(resultado) === indiceOtimo()) {
+            <app-badge variante="informativo">Ótimo</app-badge>
+          }
+        </button>
+      }
+    </div>
+  </header>
+
+  <!-- KPIs -->
+  <section class="dre__kpis" aria-label="Indicadores-chave">
+    <app-stat-tile
+      rotulo="Carga Tributária Total"
+      [valor]="kpis().cargaTributariaTotal"
+      [percentual]="kpis().cargaTributariaPercentual"
+      nota="Regime ótimo, cenário vigente"
+    />
+    <app-stat-tile
+      rotulo="Carga Efetiva sobre o Lucro"
+      [valor]="kpis().cargaEfetivaSobreLucro"
+      nota="Tributos sobre o lucro ÷ LAIR"
+    />
+    <app-stat-tile
+      rotulo="Ponto de Equilíbrio"
+      [valor]="kpis().breakEven"
+      nota="Receita mínima para operar sem prejuízo"
+    />
+    <app-stat-tile
+      rotulo="Economia Anual Projetada"
+      [valor]="kpis().economiaAnualProjetada"
+      [variacao]="kpis().economiaAnualProjetada"
+      nota="Melhor regime vs. regime atual"
+    />
+  </section>
+
+  <!-- Tabela comparativa -->
+  <app-card titulo="Comparativo dos três regimes" subtitulo="Arraste a tabela para o lado para ver todas as colunas">
+    <div class="dre__tabela-scroll">
+      <table class="dre__tabela">
+        <caption class="sr-only">
+          DRE comparativa entre Simples Nacional, Lucro Presumido e Lucro Real
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" class="dre__th dre__th--rotulo">Linha da DRE</th>
+            <th scope="colgroup" class="dre__th dre__th--bloco" colspan="3">
+              Bloco A — Com Reforma ({{ ano() }})
+            </th>
+            <th scope="colgroup" class="dre__th dre__th--bloco" colspan="3">
+              Bloco B — Sem Reforma (2026)
+            </th>
+            <th scope="colgroup" class="dre__th dre__th--bloco" colspan="3">
+              Delta (A − B)
+            </th>
+          </tr>
+          <tr>
+            @for (cabecalho of cabecalhos(); track cabecalho) {
+              <th scope="col" class="dre__th">{{ cabecalho }}</th>
+            }
+            @for (cabecalho of cabecalhos(); track cabecalho) {
+              <th scope="col" class="dre__th">{{ cabecalho }}</th>
+            }
+            @for (cabecalho of cabecalhos(); track cabecalho) {
+              <th scope="col" class="dre__th">Δ {{ cabecalho }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (no of nos(); track no.id; let i = $index) {
+            <tr class="dre__tr" [class.dre__tr--resultado]="no.tipo === 'resultado'">
+              <th scope="row" class="dre__th dre__th--rotulo" [style.padding-left.px]="no.nivel * 16 + 12">
+                {{ no.rotulo }}
+              </th>
+              @for (valor of valoresPorLinha()[i]; track $index) {
+                <td class="dre__td">{{ valor | currencyBr }}</td>
+              }
+              @for (valor of deltaPorLinha()[i]; track $index) {
+                <td
+                  class="dre__td dre__td--delta"
+                  [class.dre__td--negativo]="valor.isNegative()"
+                  [class.dre__td--positivo]="valor.gt(0)"
+                >
+                  {{ valor | currencyBr }}
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </app-card>
+
+  <!-- Memória de cálculo -->
+  <app-card titulo="Memória de Cálculo" subtitulo="Como cada tributo do regime em foco foi apurado">
+    <div class="dre__memoria">
+      @for (linha of resultados(); track linha.regime) {
+        @if (linha.regime === regimeFoco()) {
+          <div class="dre__memoria-lista">
+            @for (tributo of linha.tributos; track tributo.sigla) {
+              <details class="dre__memoria-item">
+                <summary class="dre__memoria-resumo">
+                  <span class="dre__memoria-sigla">{{ tributo.sigla }}</span>
+                  <span class="dre__memoria-rotulo">{{ tributo.rotulo }}</span>
+                  <span class="dre__memoria-valor">{{ tributo.valor | currencyBr }}</span>
+                </summary>
+                <dl class="dre__memoria-detalhe">
+                  <div class="dre__memoria-linha">
+                    <dt>Fórmula</dt>
+                    <dd>{{ tributo.memoria.formula }}</dd>
+                  </div>
+                  <div class="dre__memoria-linha">
+                    <dt>Base de cálculo</dt>
+                    <dd>{{ tributo.memoria.base | currencyBr }}</dd>
+                  </div>
+                  <div class="dre__memoria-linha">
+                    <dt>Alíquota</dt>
+                    <dd>
+                      @if (tributo.memoria.aliquota !== null) {
+                        {{ tributo.memoria.aliquota | percentBr }}
+                      } @else {
+                        —
+                      }
+                    </dd>
+                  </div>
+                  <div class="dre__memoria-linha">
+                    <dt>Créditos</dt>
+                    <dd>{{ tributo.memoria.creditos | currencyBr }}</dd>
+                  </div>
+                  <div class="dre__memoria-linha">
+                    <dt>Valor apurado</dt>
+                    <dd class="dre__memoria-destaque">{{ tributo.memoria.valor | currencyBr }}</dd>
+                  </div>
+                  @if (tributo.memoria.observacao) {
+                    <div class="dre__memoria-linha">
+                      <dt>Observação</dt>
+                      <dd>{{ tributo.memoria.observacao }}</dd>
+                    </div>
+                  }
+                  @if (tributo.memoria.fundamento) {
+                    <div class="dre__memoria-linha">
+                      <dt>Fundamento</dt>
+                      <dd>{{ tributo.memoria.fundamento }}</dd>
+                    </div>
+                  }
+                </dl>
+              </details>
+            } @empty {
+              <p class="dre__vazio">Nenhum tributo apurado para este regime.</p>
+            }
+          </div>
+        }
+      }
+    </div>
+  </app-card>
+
+  <p class="dre__aviso">
+    <a routerLink="/auditoria">Ver alertas de auditoria</a> para os erros de
+    contador detectados nesta simulação.
+  </p>
+</div>

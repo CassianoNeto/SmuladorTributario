@@ -1,0 +1,107 @@
+// ============================================================================
+//  Design tokens — Simulador Tributário
+// ============================================================================
+
+:root {
+  // --- Cores de regime (consistentes em toda a aplicação) ---
+  --color-regime-simples: #2563eb;
+  --color-regime-presumido: #d97706;
+  --color-regime-lucro-real: #059669;
+
+  // --- Cores de severidade ---
+  --color-alerta-critico: #dc2626;
+  --color-alerta-alto: #ea580c;
+  --color-alerta-medio: #ca8a04;
+  --color-alerta-info: #0891b2;
+
+  // --- Cores de superfície ---
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f1f3f6;
+  --color-surface-hover: #e9ecf1;
+  --color-border: #d8dde5;
+  --color-border-strong: #b4bcc8;
+
+  // --- Cores de texto ---
+  --color-text: #10151c;
+  --color-text-muted: #59626e;
+  --color-text-inverse: #ffffff;
+  --color-text-positive: #047857;
+  --color-text-negative: #b91c1c;
+
+  // --- Cores de destaque ---
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-primary-soft: #e0e9ff;
+
+  // --- Espaçamentos ---
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  // --- Raios ---
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  // --- Tipografia ---
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2.25rem;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+
+  // --- Sombras ---
+  --shadow-sm: 0 1px 2px rgba(16, 21, 28, 0.06);
+  --shadow-md: 0 2px 8px rgba(16, 21, 28, 0.08);
+  --shadow-lg: 0 8px 24px rgba(16, 21, 28, 0.12);
+
+  // --- Layout ---
+  --sidebar-width: 248px;
+  --topbar-height: 60px;
+
+  // --- Foco ---
+  --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-primary);
+}
+
+// --- Modo escuro ---
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0e1116;
+    --color-surface: #161b22;
+    --color-surface-alt: #1c232c;
+    --color-surface-hover: #232b35;
+    --color-border: #2c343e;
+    --color-border-strong: #3d4753;
+
+    --color-text: #e6edf3;
+    --color-text-muted: #9aa5b1;
+    --color-text-positive: #34d399;
+    --color-text-negative: #f87171;
+
+    --color-primary: #60a5fa;
+    --color-primary-hover: #93c5fd;
+    --color-primary-soft: #1e3a5f;
+
+    --color-regime-simples: #60a5fa;
+    --color-regime-presumido: #fbbf24;
+    --color-regime-lucro-real: #34d399;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+  }
+}

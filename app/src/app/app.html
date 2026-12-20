@@ -1,0 +1,97 @@
+<div class="shell">
+  <aside class="shell__sidebar">
+    <div class="shell__brand">
+      <span class="shell__logo" aria-hidden="true">◈</span>
+      <span class="shell__brand-nome">Simulador Tributário</span>
+    </div>
+
+    <nav class="shell__nav" aria-label="Navegação principal">
+      <ul class="shell__nav-lista">
+        @for (item of itens; track item.id) {
+          <li>
+            <a
+              class="shell__nav-item"
+              [routerLink]="item.rota"
+              routerLinkActive="shell__nav-item--ativo"
+              [routerLinkActiveOptions]="{ exact: true }"
+            >
+              <span class="shell__nav-icone" aria-hidden="true">{{ item.icone }}</span>
+              <span class="shell__nav-rotulo">{{ item.rotulo }}</span>
+              @if (item.id === 'auditoria' && alertasCriticos() > 0) {
+                <span
+                  class="shell__nav-badge"
+                  [attr.aria-label]="alertasCriticos() + ' alertas críticos ou altos'"
+                >
+                  {{ alertasCriticos() }}
+                </span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="shell__sidebar-rodape">
+      <div class="shell__resumo">
+        <span class="shell__resumo-rotulo">Carga tributária</span>
+        <span class="shell__resumo-valor">{{ cargaTotal() | currencyBr }}</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="shell__conteudo">
+    <header class="shell__topbar">
+      <div class="shell__topbar-empresa">
+        <strong>{{ nomeEmpresa() }}</strong>
+        <span class="shell__topbar-meta">{{ uf() }} · Ano {{ ano() }}</span>
+      </div>
+
+      <div class="shell__topbar-controles">
+        <div class="shell__metodo" role="group" aria-label="Cenário de apuração">
+          <button
+            type="button"
+            class="shell__metodo-btn"
+            [class.shell__metodo-btn--ativo]="store.metodoCalculo() === 'com-reforma'"
+            [attr.aria-pressed]="store.metodoCalculo() === 'com-reforma'"
+            (click)="store.metodoCalculo.set('com-reforma')"
+          >
+            Com Reforma
+          </button>
+          <button
+            type="button"
+            class="shell__metodo-btn"
+            [class.shell__metodo-btn--ativo]="store.metodoCalculo() === 'sem-reforma'"
+            [attr.aria-pressed]="store.metodoCalculo() === 'sem-reforma'"
+            (click)="store.metodoCalculo.set('sem-reforma')"
+          >
+            Sem Reforma
+          </button>
+        </div>
+
+        <label class="shell__ano">
+          <span class="shell__ano-rotulo">Ano</span>
+          <select
+            class="shell__ano-select"
+            [value]="ano()"
+            (change)="store.atualizarEmpresa({ anoSimulacao: +$any($event.target).value })"
+          >
+            @for (ano of [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033]; track ano) {
+              <option [value]="ano">{{ ano }}</option>
+            }
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="shell__main">
+      <router-outlet />
+    </main>
+
+    <footer class="shell__rodape">
+      <p>
+        Ferramenta de apoio à decisão tributária. Os valores calculados não
+        substituem a análise de um profissional contábil responsável.
+      </p>
+    </footer>
+  </div>
+</div>

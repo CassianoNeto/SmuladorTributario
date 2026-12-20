@@ -1,0 +1,72 @@
+<div class="auditoria">
+  <header class="auditoria__header">
+    <div>
+      <h1 class="auditoria__titulo">Diagnóstico e Alertas</h1>
+      <p class="auditoria__subtitulo">
+        Erros de contador detectados na apuração de {{ ano() }}. Cada alerta
+        quantifica o impacto financeiro da divergência.
+      </p>
+    </div>
+
+    <div class="auditoria__resumo">
+      <div class="auditoria__resumo-item">
+        <span class="auditoria__resumo-rotulo">Valor em risco</span>
+        <span class="auditoria__resumo-valor">{{ valorEmRisco() | currencyBr }}</span>
+      </div>
+      <div class="auditoria__resumo-contadores">
+        <app-badge variante="critico">{{ contagem().critico }} crítico</app-badge>
+        <app-badge variante="alto">{{ contagem().alto }} alto</app-badge>
+        <app-badge variante="medio">{{ contagem().medio }} médio</app-badge>
+      </div>
+    </div>
+  </header>
+
+  @if (alertas().length === 0) {
+    <app-card>
+      <div class="auditoria__vazio">
+        <span class="auditoria__vazio-icone" aria-hidden="true">✓</span>
+        <h2>Nenhum alerta detectado</h2>
+        <p>
+          A apuração está consistente com as premissas informadas. Revise os
+          dados de entradas na aba de auditoria para simular outros cenários.
+        </p>
+      </div>
+    </app-card>
+  } @else {
+    <ul class="auditoria__lista">
+      @for (alerta of alertas(); track alerta.id) {
+        <li
+          class="auditoria__alerta"
+          [class.auditoria__alerta--critico]="alerta.severidade === 'critico'"
+          [class.auditoria__alerta--alto]="alerta.severidade === 'alto'"
+          [class.auditoria__alerta--medio]="alerta.severidade === 'medio'"
+          [attr.role]="alerta.severidade === 'critico' ? 'alert' : 'status'"
+        >
+          <div class="auditoria__alerta-topo">
+            <app-badge [variante]="alerta.severidade">{{ alerta.severidade }}</app-badge>
+            <h2 class="auditoria__alerta-titulo">{{ alerta.titulo }}</h2>
+            <span class="auditoria__alerta-valor">
+              {{ alerta.valorDivergencia | currencyBr }}
+            </span>
+          </div>
+
+          <p class="auditoria__alerta-descricao">{{ alerta.descricao }}</p>
+
+          <div class="auditoria__alerta-acao">
+            <span class="auditoria__alerta-acao-rotulo">Ação corretiva</span>
+            <span>{{ alerta.acaoCorretiva }}</span>
+          </div>
+
+          <footer class="auditoria__alerta-rodape">
+            @if (alerta.fundamento) {
+              <span class="auditoria__fundamento">{{ alerta.fundamento }}</span>
+            }
+            @if (alerta.linhaDre) {
+              <a class="auditoria__link" routerLink="/dre">Ver na DRE</a>
+            }
+          </footer>
+        </li>
+      }
+    </ul>
+  }
+</div>
